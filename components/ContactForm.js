@@ -21,8 +21,10 @@ export default function ContactForm({ lang, t }) {
         body: JSON.stringify({
           _subject: `Demande de devis – ${data.get('business') || data.get('name')}`,
           _template: 'table',
+          _replyto: data.get('email'),
           Nom: data.get('name'),
           Commerce: data.get('business'),
+          'E-mail': data.get('email'),
           Activité: data.get('type'),
           'Pack souhaité': data.get('pack'),
           Téléphone: data.get('phone') || '—',
@@ -54,18 +56,22 @@ export default function ContactForm({ lang, t }) {
       </div>
       <div className="form__row">
         <label className="field">
-          <span>{t.type}</span>
-          <select name="type" defaultValue={t.types[0]}>
-            {t.types.map((type) => (
-              <option key={type}>{type}</option>
-            ))}
-          </select>
+          <span>{t.email}</span>
+          <input name="email" type="email" required autoComplete="email" placeholder={t.emailPh} />
         </label>
         <label className="field">
           <span>{t.phone}</span>
           <input name="phone" type="tel" autoComplete="tel" placeholder={t.phonePh} />
         </label>
       </div>
+      <label className="field">
+        <span>{t.type}</span>
+        <select name="type" defaultValue={t.types[0]}>
+          {t.types.map((type) => (
+            <option key={type}>{type}</option>
+          ))}
+        </select>
+      </label>
       <fieldset className="field field--radio">
         <legend>{t.pack}</legend>
         {t.packs.map((p) => (
