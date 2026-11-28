@@ -1886,6 +1886,8 @@ html:not(.js) .gauge__value {
 }
 
 .d-menu li b {
+  flex-shrink: 0;
+  white-space: nowrap;
   color: #8a4b2a;
 }
 
